@@ -84,32 +84,6 @@ Ecommerce/
 ---
 ## 📊 System Sequence Diagram
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as User (Client Browser)
-    participant UI as Flutter Frontend (Client)
-    participant CartState as CartProvider State
-    participant API as Flask REST API (app.py)
-    participant DB as SQLite Database
-
-    User->>UI: Browse Catalog / Select Size
-    UI->>API: GET /products
-    API->>DB: Query products.db
-    DB-->>API: Return products JSON
-    API-->>UI: 200 OK (Product List)
-    
-    User->>UI: Click "Add to Cart"
-    UI->>CartState: addToCart(product, size)
-    CartState-->>UI: Instant UI update (notifyListeners)
-    
-    opt Asynchronous Backend Sync
-        CartState->>API: POST /update_cart {id, cart_data}
-        API->>DB: UPDATE users SET cart_data in users.db
-        DB-->>API: Success
-        API-->>CartState: 200 OK Sync Complete
-    end
-```
 <img width="2500" height="3200" alt="rakhsh_sequence_diagram" src="https://github.com/user-attachments/assets/116064f9-841b-4d7b-ae9d-f08441653ca5" />
 
 ---
